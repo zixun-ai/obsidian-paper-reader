@@ -1,5 +1,5 @@
 import { t } from "./i18n";
-import { getExtensionViewRegistry, getViewFile } from "./obsidian-internals";
+import { getExtensionViewRegistry, getViewFile, openPluginSettings } from "./obsidian-internals";
 import { Menu, Notice, Plugin, TFile } from "obsidian";
 import { configureBundledPdfWorker } from "./pdfview/worker";
 import { deleteReadingPositions, trimReadingPositions } from "./pdfview/readingPositions";
@@ -74,6 +74,11 @@ export default class PaperReaderPlugin extends Plugin {
 		);
 
 		this.addSettingTab(new PaperReaderSettingTab(this.app, this));
+		let unloaded = false;
+		this.register(() => { unloaded = true; });
+		this.app.workspace.onLayoutReady(() => {
+			if (!unloaded) void this.showWelcome();
+		});
 		this.registerEvent(this.app.vault.on("delete", (file) => {
 			if (deleteReadingPositions(this.settings.readingPositions, file.path)) {
 				void this.saveSettings();
@@ -97,6 +102,31 @@ export default class PaperReaderPlugin extends Plugin {
 	async saveSettings(): Promise<void> {
 		this.settings.readingPositions = trimReadingPositions(this.settings.readingPositions);
 		await this.saveData(this.settings);
+	}
+
+	openSettings(): void {
+		if (!openPluginSettings(this.app, this.manifest.id)) {
+			new Notice(t("请打开 设置 → Paper Reader"));
+		}
+	}
+
+	private async showWelcome(): Promise<void> {
+		if (this.settings.hasShownWelcome) return;
+		this.settings.hasShownWelcome = true;
+		const message = document.createDocumentFragment();
+		message.append(t("右键 PDF → Open in Paper Reader 开始阅读。也可在设置中设为默认 PDF 阅读器。阅读和标注无需 AI 配置。"));
+		message.append(document.createElement("br"));
+		const button = document.createElement("button");
+		button.type = "button";
+		button.textContent = t("打开设置");
+		this.registerDomEvent(button, "click", () => { notice.hide(); this.openSettings(); });
+		message.append(button);
+		const notice = new Notice(message, 15000);
+		this.register(() => notice.hide());
+		try { await this.saveSettings(); }
+		catch (error) {
+			console.error("[paper-reader] failed to save welcome state", error);
+		}
 	}
 
 	/**

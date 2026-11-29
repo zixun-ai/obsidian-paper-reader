@@ -2,7 +2,33 @@
 
 [中文说明](#中文说明)
 
-Read PDF papers, annotate passages, draw ink, and export linked Markdown notes in Obsidian. Optional AI translation, explanations, and questions work with your own OpenAI-compatible endpoint.
+A dedicated reader built for PDF papers in Obsidian. Annotate passages, translate or explain selected text with optional AI, and export Markdown notes that link back to the source.
+
+**[Install Paper Reader](obsidian://show-plugin?id=paper-reader)** → Right-click a PDF → **Open in Paper Reader**. Reading and annotation work offline, with no AI setup, telemetry, or ads.
+
+![Paper Reader in Obsidian: a highlighted PDF passage, the annotation sidebar, and an AI explanation](docs/assets/reader-overview.png)
+
+*Recorded in Obsidian with an original synthetic paper and a local mock AI response.*
+
+### Select and highlight
+
+Select a passage, then choose a highlight color. Your annotations stay beside the PDF.
+
+![Select a PDF passage and save a yellow highlight](docs/assets/highlight.gif)
+
+### Explain a passage with AI
+
+Select text and choose **AI explanation**. Use your own OpenAI-compatible endpoint, model, and API key. If these are missing, the plugin opens its settings.
+
+![Select a passage and receive a streaming Chinese explanation in the answer panel](docs/assets/ai-explanation.gif)
+
+*The recording uses a local mock AI response and an original synthetic paper. It demonstrates the interface; output quality and speed depend on your provider.*
+
+### Export notes and return to the source
+
+Export annotations to Markdown. Click the source link in a note to return to its PDF passage.
+
+![Export a highlight to a Markdown note and follow its link back to the PDF](docs/assets/notes-backlink.gif)
 
 ## Features
 
@@ -22,6 +48,8 @@ Install **Paper Reader** from **Settings → Community plugins → Browse**, or 
 ## Use
 
 Right-click a PDF and select **Open in Paper Reader**, or open a PDF and use the **Open paper reader** command. Replacing the built-in PDF viewer is optional and disabled by default; that option uses an internal Obsidian API and may conflict with other PDF plugins.
+
+On first enable, a one-time tip shows this entry point and offers **Open settings**. AI translation, explanations, and questions require **Base URL**, **API Key**, and **Model name** in **Settings → Paper Reader**. Missing configuration opens these settings before any AI request.
 
 Select text to annotate it. The pencil toggles ink mode; Escape exits. Use Cmd/Ctrl+Z and Cmd/Ctrl+Shift+Z for undo/redo, and Cmd/Ctrl+F to search. The sidebar menu opens the annotation list, where you can export notes and return to source pages.
 
@@ -66,9 +94,11 @@ Report bugs using [GitHub Issues](https://github.com/zixun-ai/obsidian-paper-rea
 
 ## 中文说明
 
-在 Obsidian 中阅读 PDF 论文，支持文字标注、批注、鼠标画笔、撤销重做、全文搜索、阅读位置恢复和带来源回跳的 Markdown 笔记导出。AI 翻译、解释和问答为可选功能，使用你自己的兼容接口和 API Key。
+为读论文而设计的独立 PDF 阅读器：划词标注、可选的 AI 翻译和解释、带来源回跳的 Markdown 笔记。上方截图和动图展示了完整流程；AI 动图使用本地模拟回答，论文为原创演示文档。
 
 首版仅支持桌面，要求 Obsidian 1.13.7 或更新版本；已验证 macOS，Windows/Linux 尚待实测。可在 **设置 → 第三方插件 → 浏览** 中搜索 **Paper Reader** 安装。默认不接管内置 PDF 阅读器，可右键 PDF 选择 **Open in Paper Reader**。
+
+首次启用会显示一次入口提示，可点击“打开设置”。未配置 AI 时，点击翻译、解释或问答会直接打开插件设置。填写 Base URL、API Key 和模型名后即可使用；离线阅读与标注无需这些设置。
 
 标注单独保存在 PDF 旁的 `*.annotations.json`，不写入原 PDF；笔记导出到 `*.notes.md`。请一起备份。AI 操作会发送选中文字、配置的上下文和问答历史到你指定的接口，费用和数据处理由服务商决定。API Key 明文保存在插件 `data.json` 中，切勿公开上传。离线阅读无需 API，也没有遥测或广告。
 

@@ -77,6 +77,7 @@ function makePlugin(files: FakeTFile[]) {
 		},
 		workspace: {
 			on: () => ({}),
+			onLayoutReady: () => {},
 			getActiveFile: () => null,
 			getLeaf: () => ({ setViewState: () => Promise.resolve() }),
 			revealLeaf: () => {},

@@ -1,7 +1,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { TFile } from "obsidian";
-import { getExtensionViewRegistry, getViewFile, refreshLeafHeader } from "../src/obsidian-internals";
+import { getExtensionViewRegistry, getViewFile, openPluginSettings, refreshLeafHeader } from "../src/obsidian-internals";
 
 test("extension registry adapter validates host shape and keeps the mutable original map", () => {
 	const mapping = { pdf: "pdf" };
@@ -17,6 +17,16 @@ test("file adapter requires a real host TFile", () => {
 	assert.equal(getViewFile({ file }), file);
 	assert.equal(getViewFile({ file: { path: "paper.pdf" } }), null);
 	assert.equal(getViewFile(null), null);
+});
+
+test("settings navigation opens the plugin tab with its host receiver and tolerates unavailable APIs", () => {
+	const settings = { opened: false, id: "", open() { this.opened = true; }, openTabById(id: string) { this.id = id; } };
+	assert.equal(openPluginSettings({ setting: settings }, "paper-reader"), true);
+	assert.equal(settings.opened, true);
+	assert.equal(settings.id, "paper-reader");
+	assert.equal(openPluginSettings({}, "paper-reader"), false);
+	assert.equal(openPluginSettings({ setting: { open() {} } }, "paper-reader"), false);
+	assert.equal(openPluginSettings({ setting: { open() { throw Error("changed API"); }, openTabById() {} } }, "paper-reader"), false);
 });
 
 test("optional header adapter keeps receiver and tolerates absent or throwing host APIs", () => {

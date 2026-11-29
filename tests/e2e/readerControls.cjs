@@ -16,6 +16,17 @@ module.exports = async function readerControls(page, check) {
 	check('AI 解释使用弹窗保存的原选区', await page.evaluate(() => window.__explainedText === '解释所选文字'));
 	await page.evaluate(() => { const v = window.__h.reader; v.popup.hide(); v.popup.deps.onExplain = window.__explainOriginal; });
 	await page.evaluate(() => {
+		window.__settingsOpened = 0;
+		window.__h.reader.popup.show({ text: '未配置 AI', page: 1, rects: [], anchorRect: new DOMRect(100, 100, 100, 20) });
+	});
+	await page.locator('.pr-popup-explain-btn').click();
+	check('AI 未配置时解释跳到设置且不打开回答面板', await page.evaluate(() =>
+		window.__settingsOpened === 1 && !window.__h.reader.panel.isOpen));
+	await page.locator('.pr-popup-translate-btn').first().click();
+	check('AI 未配置时翻译跳到设置且不显示错误或等待状态', await page.evaluate(() =>
+		window.__settingsOpened === 2 && !window.__h.reader.popup.translating && document.querySelector('.pr-popup-result').classList.contains('pr-hidden')));
+	await page.evaluate(() => window.__h.reader.popup.hide());
+	await page.evaluate(() => {
 		const panel = window.__h.reader.panel;
 		window.__panelOriginal = { llm: panel.llm, callbacks: panel.callbacks };
 		window.__copyOutput = '';

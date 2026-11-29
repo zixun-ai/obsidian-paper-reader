@@ -20,6 +20,7 @@ export interface SelectionPopupDeps {
 	copySelection: () => void;
 	onNote?: () => void;
 	onExplain?: (payload: SelectionPayload) => void;
+	prepareAi?: () => boolean;
 	/** create note from selection, or update edit target's note text */
 	submitNote: (text: string) => Promise<boolean>;
 	deleteAnnotation?: (id: string) => Promise<void>;
@@ -341,6 +342,7 @@ export class SelectionPopup {
 
 	private async runTranslate(): Promise<void> {
 		if (!this.payload || this.translating || !this.resultEl) return;
+		if (!this.lastTranslation && this.deps.prepareAi && !this.deps.prepareAi()) return;
 		this.resultEl.parentElement?.removeClass("pr-hidden");
 		if (this.lastTranslation) {
 			this.resultEl.removeClass("pr-hidden");

@@ -136,7 +136,8 @@ class Harness {
 		const adapter = new MemAdapter(), vault = vaultFor(adapter);
 		const app = { vault: { ...vault, readBinary: async () => (await fixtureFetch(url)).arrayBuffer() },
 			workspace: { requestSaveLayout() {}, getActiveViewOfType: () => this.reader } };
-		const plugin = { app, settings: { ...DEFAULT_SETTINGS, readingPositions: {} }, async saveSettings() {} };
+		const plugin = { app, settings: { ...DEFAULT_SETTINGS, readingPositions: {} }, async saveSettings() {},
+			openSettings() { (window as any).__settingsOpened = ((window as any).__settingsOpened ?? 0) + 1; } };
 		const view: any = new PaperReaderView({ app } as never, plugin as never);
 		this.reader = view;
 		view.contentEl.style.cssText = "position:fixed;inset:0;background:white;z-index:1000";

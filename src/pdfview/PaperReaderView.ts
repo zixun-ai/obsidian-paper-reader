@@ -177,6 +177,7 @@ export class PaperReaderView extends ItemView {
 			copySelection: () => void this.copySelection(),
 			onNote: () => void this.openNotePopup(),
 			onExplain: payload => void this.openAiPanel("explain", payload),
+			prepareAi: () => this.ensureAiConfigured(),
 			submitNote: (text) => this.submitNote(text),
 			deleteAnnotation: (id) => this.deleteHighlight(id),
 			translate: (payload, onChunk, signal) => this.translateForPopup(payload, onChunk, signal),
@@ -2059,8 +2060,17 @@ export class PaperReaderView extends ItemView {
 
 	// ---- AI / LLM ----
 
+	private ensureAiConfigured(): boolean {
+		const s = this.plugin.settings;
+		if (s.llmBaseUrl.trim() && s.llmApiKey.trim() && s.llmModel.trim()) return true;
+		new Notice(t("AI 尚未配置。请填写 Base URL、API Key 和模型名。阅读与标注无需这些设置。"));
+		this.plugin.openSettings();
+		return false;
+	}
+
 	/** Assemble the context text for AI requests per the configured level. */
 	private async openAiPanel(mode: PanelMode, payload: SelectionPayload): Promise<void> {
+		if (!this.ensureAiConfigured()) return;
 		const request = ++this.aiPanelToken, document = this.documentToken;
 		this.panel.prepareContext(mode, payload);
 		try {
