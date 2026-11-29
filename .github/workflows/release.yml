@@ -10,8 +10,8 @@ jobs:
   release:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '24'
           cache: npm
@@ -21,7 +21,7 @@ jobs:
       - name: Validate version
         run: node -e 'const fs=require("fs"),m=require("./manifest.json"),p=require("./package.json"),v=require("./versions.json");if(process.env.GITHUB_REF_NAME!==m.version||p.version!==m.version||v[m.version]!==m.minAppVersion)throw Error("Version mismatch");for(const f of ["main.js","manifest.json","styles.css"])if(!fs.statSync(f).size)throw Error(f);'
       - name: Attest release assets
-        uses: actions/attest-build-provenance@v3
+        uses: actions/attest-build-provenance@v4
         with:
           subject-path: |
             main.js
