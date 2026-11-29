@@ -18,12 +18,12 @@
   ],
   "license": "MIT",
   "devDependencies": {
-    "@types/node": "^24.19.1",
-    "esbuild": "^0.24.2",
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
     "obsidian": "latest",
-    "playwright": "^1.63.0",
-    "tslib": "2.4.0",
-    "typescript": "^5.5.4"
+    "playwright": "^1.65.1",
+    "tslib": "2.9.1",
+    "typescript": "^7.0.2"
   },
   "dependencies": {
     "pdfjs-dist": "^6.5.438"
