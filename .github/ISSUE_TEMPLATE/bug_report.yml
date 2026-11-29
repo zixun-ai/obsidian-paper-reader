@@ -32,7 +32,7 @@ body:
     id: env
     attributes:
       label: Environment
-      placeholder: Obsidian version and OS, e.g. Obsidian 1.8 on macOS 15
+      placeholder: Obsidian version and OS, e.g. Obsidian 1.13.7 on macOS 15
     validations:
       required: true
   - type: textarea
