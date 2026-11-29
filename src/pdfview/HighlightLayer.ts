@@ -9,7 +9,7 @@ export type HighlightClickHandler = (
 	clientY: number
 ) => void;
 
-const HIGHLIGHT_ALPHA = 0.55;
+const HIGHLIGHT_ALPHA = 1;
 
 const pageClickHandlers = new WeakMap<HTMLElement, EventListener>();
 
@@ -66,7 +66,7 @@ function styleRect(
 		el.style.backgroundSize = `100% ${thickness}px`;
 		el.addClass("pr-line-rect");
 	} else {
-		// Partial alpha under multiply keeps saturated palette colors readable as paper highlights.
+		// Multiply preserves black text while displaying the configured highlight color at full strength.
 		el.style.backgroundColor = hexToRgba(colorHex, HIGHLIGHT_ALPHA);
 		el.setCssStyles({ mixBlendMode: "multiply" });
 	}

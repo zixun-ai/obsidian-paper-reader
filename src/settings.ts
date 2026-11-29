@@ -28,6 +28,7 @@ export interface ReadingPosition {
 }
 
 export interface PaperReaderSettings {
+	hasShownWelcome: boolean;
 	highlightColors: Record<HighlightColorKey, string>;
 	annotationSuffix: string;
 	notesSuffix: string;
@@ -47,6 +48,7 @@ export interface PaperReaderSettings {
 }
 
 export const DEFAULT_SETTINGS: PaperReaderSettings = {
+	hasShownWelcome: false,
 	highlightColors: {
 		yellow: "#F5C542",
 		red: "#F26D6D",

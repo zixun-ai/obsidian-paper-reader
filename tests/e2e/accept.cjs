@@ -41,7 +41,7 @@ function check(label, cond, detail = "") {
 		const original = URL.createObjectURL;
 		URL.createObjectURL = function(blob) { const url = original.call(URL, blob); urls.push(url); return url; };
 		class Plugin {
-			constructor() { this.app = { vault: { on() {} }, workspace: { on() {} } }; }
+			constructor() { this.app = { vault: { on() {} }, workspace: { on() {}, onLayoutReady() {} } }; }
 			loadData() { return Promise.resolve(null); }
 			register() {} registerView() {} registerEvent() {} addRibbonIcon() {}
 			addCommand() {} addSettingTab() {} registerObsidianProtocolHandler() {}
@@ -521,6 +521,7 @@ function check(label, cond, detail = "") {
 			v.refreshSelectionState(); return v.currentPayload;
 		};
 		let requests = 0;
+		Object.assign(v.plugin.settings, { llmBaseUrl: 'https://example.test/v1', llmApiKey: 'test', llmModel: 'test' });
 		v.popup.deps.translate = async () => { requests++; return "测试译文"; };
 		const payload = select(); v.popup.show(payload);
 		let el = document.querySelector(".pr-popup");

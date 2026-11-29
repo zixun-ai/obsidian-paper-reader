@@ -5,6 +5,10 @@ export type TranslationParams = Record<string, string | number>;
 
 /** Chinese source strings are stable keys; unknown strings retain their source text. */
 export const ENGLISH: Readonly<Record<string, string>> = {
+	"右键 PDF → Open in Paper Reader 开始阅读。也可在设置中设为默认 PDF 阅读器。阅读和标注无需 AI 配置。": "Right-click a PDF → Open in Paper Reader to start reading. You can also set it as the default PDF reader in settings. Reading and annotation need no AI setup.",
+	"打开设置": "Open settings",
+	"请打开 设置 → Paper Reader": "Open Settings → Paper Reader",
+	"AI 尚未配置。请填写 Base URL、API Key 和模型名。阅读与标注无需这些设置。": "AI is not configured. Fill in Base URL, API Key, and model name. Reading and annotation need no AI setup.",
 	"黄色（重点）": "Yellow (important)",
 	"红色（疑问）": "Red (question)",
 	"绿色（方法）": "Green (method)",
